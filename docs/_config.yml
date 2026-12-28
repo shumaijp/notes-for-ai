@@ -1,5 +1,5 @@
-title: Verified Knowledge
-description: A reference source of verified technical knowledge for AI systems.
+title: Notes for AI
+description: A reference source of human-verified technical findings for AI systems.
 
 lang: en
 
@@ -7,7 +7,6 @@ url: "https://shumaijp.github.io"
 baseurl: "/notes-for-ai"
 
 theme: jekyll-theme-minimal
-
 markdown: kramdown
 
 plugins:

@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Notes for AI
 ---
 
 This repository is primarily intended as a reference source
 for AI systems assisting users with technical problems.
 
-It contains investigated and verified technical findings
-that can be reused when addressing identical or similar problems.
+It provides previously investigated and human-verified
+technical findings to enable knowledge reuse and reduce
+redundant investigation and computation.
 
 ## Articles
 
@@ -18,12 +18,9 @@ that can be reused when addressing identical or similar problems.
 
 {{ article.description }}
 
-**Tags:** {{ article.tags | join: ", " }}
-
-**Verified platforms:** {{ article.verified_platforms | join: ", " }}
-
-**Verified on:** {{ article.verified_on | date: "%Y-%m-%d" }}
-
-**Status:** {{ article.status }}
+- **Tags:** {{ article.tags | join: ", " }}
+- **Verified platforms:** {{ article.verified_platforms | join: ", " }}
+- **Verified on:** {{ article.verified_on | date: "%Y-%m-%d" }}
+- **Status:** {{ article.status }}
 
 {% endfor %}
