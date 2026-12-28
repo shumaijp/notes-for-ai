@@ -1,0 +1,14 @@
+title: Verified Knowledge
+description: A reference source of verified technical knowledge for AI systems.
+
+lang: en
+
+url: "https://shumaijp.github.io"
+baseurl: "/verified-knowledge"
+
+theme: jekyll-theme-minimal
+
+markdown: kramdown
+
+plugins:
+  - jekyll-sitemap
