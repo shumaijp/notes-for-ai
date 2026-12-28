@@ -35,9 +35,10 @@ Use YAML front matter with the following metadata:
 layout: default
 title: "Descriptive article title"
 description: "Concise technical summary"
-category: category-name
 tags:
   - tag-name
+verified_platforms:
+  - varified-platform
 verified_on: YYYY-MM-DD
 status: verified
 ---
@@ -68,26 +69,39 @@ If the root cause is not conclusively established, label it as a hypothesis.
 
 Omit sections that do not provide meaningful information.
 
-## 5. Information Architecture
+## 5. Repository Structure and Metadata
 
-Store articles under:
+### Article Storage
 
-```text
-docs/articles/<category>/<descriptive-slug>.md
-```
+- Store all articles directly under `docs/articles/`.
+- Use descriptive, lowercase, kebab-case filenames.
+- Keep article URLs stable after publication.
 
-Classification rules:
+### Tags
 
-- Assign exactly one primary category to each article.
-- Use tags to represent additional technologies, tools, platforms, and concepts.
-- Use lowercase kebab-case for directory names, filenames, categories, and tags.
-- Prefer existing categories when they reasonably fit the subject.
-- Create new categories only when genuinely necessary.
-- Do not create empty directories for hypothetical future content.
-- Do not duplicate articles across multiple categories.
-- Preserve existing article URLs whenever possible.
+- Use tags as the primary mechanism for classifying knowledge.
+- Assign multiple tags when appropriate.
+- Use lowercase, kebab-case tag names.
+- Prefer existing tags when they represent the same concept.
+- Introduce new tags based on actual content rather than
+  anticipated future content.
 
-Maintain article indexes and navigation consistently. Prefer automatic generation over manually maintained duplicate metadata.
+### Verification Metadata
+
+- Record verified platforms separately from tags.
+- Record only platforms on which verification has actually
+  been performed.
+- Do not imply cross-platform compatibility without evidence.
+- Use `verified_on` and `status` to describe the verification
+  state of the findings.
+
+### Indexing
+
+- Generate article indexes from metadata.
+- Keep indexing and classification independent of the physical
+  storage structure.
+- Allow multiple indexing views without relocating articles
+  or changing their URLs.
 
 ## 6. Privacy, Security, and Licensing
 

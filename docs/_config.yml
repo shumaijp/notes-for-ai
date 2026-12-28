@@ -4,7 +4,7 @@ description: A reference source of verified technical knowledge for AI systems.
 lang: en
 
 url: "https://shumaijp.github.io"
-baseurl: "/verified-knowledge"
+baseurl: "/notes-for-ai"
 
 theme: jekyll-theme-minimal
 

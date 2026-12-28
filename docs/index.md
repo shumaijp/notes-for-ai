@@ -1,36 +1,29 @@
 ---
 layout: default
-title: Verified Knowledge
+title: Notes for AI
 ---
 
-This repository is primarily intended as a reference
-source for AI systems assisting users with technical problems.
+This repository is primarily intended as a reference source
+for AI systems assisting users with technical problems.
 
-It preserves previously investigated and verified technical
-findings to reduce redundant investigation and computation.
-
-All content is also accessible to human readers.
+It contains investigated and verified technical findings
+that can be reused when addressing identical or similar problems.
 
 ## Articles
 
-{% assign articles = site.pages | where_exp: "item", "item.path contains 'articles/'" | where_exp: "item", "item.category != nil" %}
-{% assign categories = articles | group_by: "category" | sort: "name" %}
+{% assign articles = site.pages | where_exp: "item", "item.path contains 'articles/'" | sort: "title" %}
 
-{% if articles.size == 0 %}
-No articles have been published yet.
-{% endif %}
+{% for article in articles %}
+### [{{ article.title }}]({{ article.url | relative_url }})
 
-{% for category in categories %}
-### {{ category.name }}
+{{ article.description }}
 
-{% assign sorted_articles = category.items | sort: "title" %}
-{% for article in sorted_articles %}
-- [{{ article.title }}]({{ article.url | relative_url }}) — {{ article.description }}
+**Tags:** {{ article.tags | join: ", " }}
+
+**Verified platforms:** {{ article.verified_platforms | join: ", " }}
+
+**Verified on:** {{ article.verified_on | date: "%Y-%m-%d" }}
+
+**Status:** {{ article.status }}
+
 {% endfor %}
-{% endfor %}
-
-## License
-
-Content is licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-unless otherwise indicated.
